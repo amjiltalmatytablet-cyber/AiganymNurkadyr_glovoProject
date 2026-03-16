@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glovo Ultra - Food Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: saturate(180%) blur(20px); }
+        .product-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .product-card:hover { transform: scale(1.02) translateY(-10px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glow-yellow:hover { box-shadow: 0 10px 25px -5px rgba(255, 194, 68, 0.5); }
+        .cart-item-anim { animation: fadeIn 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-surface text-glovoDark">
+
+    <nav class="sticky top-0 z-[60] glass-nav border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <div class="text-3xl font-black text-glovoGreen tracking-tighter flex items-center gap-1 cursor-pointer group" onclick="location.reload()">
+                    Glovo <span class="w-2.5 h-2.5 bg-glovoYellow rounded-full group-hover:animate-ping"></span>
+                </div>
+                <div class="hidden lg:flex items-center gap-2 bg-gray-50 border border-gray-200 py-2.5 px-5 rounded-3xl shadow-inner hover:bg-white transition-all cursor-pointer">
+                    <span class="animate-bounce">📍</span>
+                    <span class="text-sm font-bold opacity-70">Алматы, Абай д. 150</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <div class="relative hidden md:block">
+                    <input type="text" id="main-search" oninput="app.search()" placeholder="Не жегіңіз келеді?" class="bg-gray-100/50 border-2 border-transparent focus:border-glovoGreen/20 focus:bg-white rounded-2xl py-3 px-12 w-80 transition-all outline-none text-sm">
+                    <span class="absolute left-4 top-3.5 opacity-30">🔍</span>
+                </div>
+                
+                <button onclick="app.toggleCart()" class="relative bg-white border-2 border-gray-100 p-3.5 rounded-2xl shadow-sm hover:border-glovoYellow transition-all group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:text-glovoYellow transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-glovoGreen text-white text-[11px] w-6 h-6 rounded-full flex items-center justify-center font-black border-4 border-white transform scale-0 transition-transform duration-300">0</span>
+                </button>
+                
+                <button class="bg-glovoGreen text-white px-8 py-3.5 rounded-2xl font-black text-sm shadow-lg shadow-glovoGreen/20 hover:brightness-110 active:scale-95 transition-all">Кіру</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative bg-glovoYellow py-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 relative z-10">
+            <div class="max-w-2xl">
+                <span class="bg-white/30 text-glovoDark px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest mb-6 inline-block">Ең жылдам жеткізу 🛵</span>
+                <h1 class="text-6xl md:text-8xl font-[900] leading-[0.9] mb-8 italic text-glovoDark tracking-tighter">
+                    Сүйікті тағамың <br><span class="text-white">бір басуда!</span>
+                </h1>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-glovoDark text-white px-10 py-5 rounded-3xl font-black text-lg hover:scale-105 transition-transform flex items-center gap-3">
+                        Тапсырыс беру 🍕
+                    </button>
+                    <div class="flex -space-x-3 items-center">
+                        <img class="w-12 h-12 rounded-full border-4 border-glovoYellow" src="https://i.pravatar.cc/100?img=1">
+                        <img class="w-12 h-12 rounded-full border-4 border-glovoYellow" src="https://i.pravatar.cc/100?img=2">
+                        <img class="w-12 h-12 rounded-full border-4 border-glovoYellow" src="https://i.pravatar.cc/100?img=3">
+                        <span class="ml-6 font-bold text-glovoDark">+10k қолданушы</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden md:block animate-bounce-soft">
+                <div class="w-96 h-96 bg-white/20 rounded-[4rem] rotate-12 flex items-center justify-center border-4 border-white/30 backdrop-blur-md relative">
+                    <span class="text-[10rem]">🍔</span>
+                    <div class="absolute -bottom-10 -left-10 bg-white p-6 rounded-4xl shadow-2xl animate-pulse">
+                        <span class="text-3xl font-black text-glovoGreen">-50% OFF</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-white/10 -skew-x-12 transform translate-x-20"></div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 -mt-10 relative z-20">
+        <div class="bg-white p-4 rounded-[3rem] shadow-xl shadow-black/5 flex items-center gap-4 overflow-x-auto no-scrollbar">
+            <button onclick="app.filter('all')" class="cat-btn active bg-glovoGreen text-white px-10 py-4 rounded-[2rem] font-black shrink-0 transition-all">Барлығы ✨</button>
+            <button onclick="app.filter('fastfood')" class="cat-btn bg-gray-50 text-gray-400 px-10 py-4 rounded-[2rem] font-bold shrink-0 hover:bg-gray-100 transition-all">Фастфуд 🍟</button>
+            <button onclick="app.filter('pizza')" class="cat-btn bg-gray-50 text-gray-400 px-10 py-4 rounded-[2rem] font-bold shrink-0 hover:bg-gray-100 transition-all">Пицца 🍕</button>
+            <button onclick="app.filter('healthy')" class="cat-btn bg-gray-50 text-gray-400 px-10 py-4 rounded-[2rem] font-bold shrink-0 hover:bg-gray-100 transition-all">Пайдалы 🥗</button>
+            <button onclick="app.filter('dessert')" class="cat-btn bg-gray-50 text-gray-400 px-10 py-4 rounded-[2rem] font-bold shrink-0 hover:bg-gray-100 transition-all">Тәттілер 🍰</button>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-4xl font-black tracking-tight mb-2">Мейрамханалар</h2>
+                <p class="text-gray-400 font-medium">Алматыдағы ең үздік 120+ орын</p>
+            </div>
+            <div class="flex gap-3">
+                <button class="w-12 h-12 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm">◀</button>
+                <button class="w-12 h-12 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm">▶</button>
+            </div>
+        </div>
+        
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            </div>
+    </main>
+
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full md:w-[500px] bg-white z-[100] transform translate-x-full transition-transform duration-700 cubic-bezier(0.4, 0, 0.2, 1) shadow-[-50px_0_100px_rgba(0,0,0,0.1)] flex flex-col">
+        <div class="p-10 border-b flex justify-between items-center bg-gray-50/50">
+            <div>
+                <h3 class="text-3xl font-black mb-1">Себет</h3>
+                <p class="text-sm text-glovoGreen font-bold" id="cart-info">Тапсырыс беруге дайынсыз ба?</p>
+            </div>
+            <button onclick="app.toggleCart()" class="w-14 h-14 flex items-center justify-center bg-white rounded-3xl shadow-sm hover:rotate-90 transition-transform text-3xl">&times;</button>
+        </div>
+
+        <div id="cart-list" class="flex-1 overflow-y-auto p-10 space-y-8 no-scrollbar">
+            </div>
+
+        <div class="p-10 bg-white border-t-2 border-dashed border-gray-100 space-y-6">
+            <div class="space-y-3">
+                <div class="flex justify-between text-gray-400 font-bold">
+                    <span>Тағамдар:</span>
+                    <span id="subtotal">0 ₸</span>
+                </div>
+                <div class="flex justify-between text-gray-400 font-bold">
+                    <span>Жеткізу:</span>
+                    <span class="text-glovoGreen">Тегін ✨</span>
+                </div>
+                <div class="flex justify-between text-3xl font-black pt-4">
+                    <span>Жалпы:</span>
+                    <span id="total-price" class="text-glovoGreen">0 ₸</span>
+                </div>
+            </div>
+            <button onclick="app.checkout()" id="checkout-btn" class="w-full bg-glovoDark text-white py-6 rounded-[2rem] font-black text-xl hover:bg-glovoGreen transition-all shadow-2xl shadow-glovoGreen/10 active:scale-95">
+                Тапсырысты растау
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-12 left-1/2 -translate-x-1/2 z-[110] glass-nav border border-glovoGreen/20 px-10 py-5 rounded-3xl font-black shadow-2xl opacity-0 pointer-events-none transition-all duration-500 flex items-center gap-4">
+        <span class="text-2xl">✅</span>
+        <span id="toast-msg">Қосылды!</span>
+    </div>
+
+    <footer class="bg-glovoDark text-white pt-32 pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="text-4xl font-black mb-8 italic">Glovo <span class="text-glovoYellow">.</span></div>
+                    <p class="text-gray-500 leading-loose mb-10">Біз тек тағам емес, уақыт пен жайлылықты жеткіземіз. Кез келген нәрсе, кез келген уақытта.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-glovoGreen transition-all hover:-translate-y-2">IG</a>
+                        <a href="#" class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-glovoGreen transition-all hover:-translate-y-2">FB</a>
+                        <a href="#" class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-glovoGreen transition-all hover:-translate-y-2">TW</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-glovoYellow font-black text-lg mb-8 uppercase tracking-widest">Серіктестік</h4>
+                    <ul class="space-y-5 text-gray-400 font-bold">
+                        <li><a href="#" class="hover:text-white transition-colors">Курьерлерге</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Мейрамханаларға</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Glovo Business</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-glovoYellow font-black text-lg mb-8 uppercase tracking-widest">Көмек</h4>
+                    <ul class="space-y-5 text-gray-400 font-bold">
+                        <li><a href="#" class="hover:text-white transition-colors">Жиі қойылатын сұрақтар</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Көмек орталығы</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Байланыс</a></li>
+                    </ul>
+                </div>
+                <div class="bg-white/5 p-8 rounded-4xl border border-white/10">
+                    <h4 class="text-white font-black text-lg mb-6">Қосымшаны жүктеу</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all cursor-pointer">
+                            <span class="text-3xl">🍎</span>
+                            <span class="font-black">App Store</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all cursor-pointer">
+                            <span class="text-3xl">🤖</span>
+                            <span class="font-black">Play Market</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-10 border-t border-white/5 text-gray-600 font-bold text-sm">
+                &copy; 2026 GLOVO PREMIUM CLONE. Кез келген жерде қолдануға рұқсат.
+            </div>
+        </div>
+    </footer>
+
+    <script src="krsha.js"></script>
+</body>
+</html>
